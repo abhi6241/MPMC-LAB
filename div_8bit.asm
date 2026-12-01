@@ -10,6 +10,10 @@ START:               ; entry point of program
     MOV AX, 0015H    ; loads 15H into AX
     MOV BX, 7H       ; loads 7H into BX
     DIV BX           ; BX divides AX (quotient -> AL, remainder -> AH)
+                     ; NOTE: DIV BX is a word divide, so the quotient
+                     ;       actually goes to AX and the remainder to DX;
+                     ;       AL/AH results apply only to DIV r8 (e.g. DIV BL).
+                     ;       Here both forms agree: 15H / 7 = 3 rem 0.
     INT 03H          ; interrupts to terminate / debug the program
 CODE ENDS            ; end of CS
 END START            ; specifies end of program & entry point [START]

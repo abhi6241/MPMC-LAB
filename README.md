@@ -10,14 +10,14 @@ Arithmetic on immediate values plus the data-transfer and multibyte programs, re
 
 | File | Operation | Output |
 |------|-----------|--------|
-| [`add_8bit.asm`](EXPLANATION.md#add_8bitasm-lab-record-page-3) | 42H + 48H | BL = 8AH |
-| [`add_16bit.asm`](EXPLANATION.md#add_16bitasm-lab-record-page-7) | 1111H + 2222H | AX = 3333H |
-| [`sub_8bit.asm`](EXPLANATION.md#sub_8bitasm-lab-record-page-4) | 48H − 42H | BL = 06H |
-| [`sub_16bit.asm`](EXPLANATION.md#sub_16bitasm-lab-record-page-8) | 2222H − 1111H | AX = 1111H |
-| [`mul_8bit.asm`](EXPLANATION.md#mul_8bitasm-lab-record-page-5) | 12H × 10H | AX = 0120H |
-| [`mul_16bit.asm`](EXPLANATION.md#mul_16bitasm-lab-record-page-9) | 1234H × 5678H | DX:AX = 0626:0060 |
-| [`div_8bit.asm`](EXPLANATION.md#div_8bitasm-lab-record-page-6) | 0045H ÷ 0AH | AL = 06H, AH = 09H |
-| [`div_16bit.asm`](EXPLANATION.md#div_16bitasm-lab-record-page-10) | 0001:0000 ÷ 0010H | AX = 1000H, DX = 0 |
+| [`add_8bit.asm`](EXPLANATION.md#add_8bitasm-lab-record-page-3) | 43H + 42H (`ADD AL, BL`) | AX = FF85H (AL = 85H) |
+| [`add_16bit.asm`](EXPLANATION.md#add_16bitasm-lab-record-page-7) | 4326H + 1012H | AX = 5338H |
+| [`sub_8bit.asm`](EXPLANATION.md#sub_8bitasm-lab-record-page-4) | 72H − 41H | AX = FF31H (AL = 31H) |
+| [`sub_16bit.asm`](EXPLANATION.md#sub_16bitasm-lab-record-page-8) | 7321H − 1329H | AX = 5FF8H |
+| [`mul_8bit.asm`](EXPLANATION.md#mul_8bitasm-lab-record-page-5) | 15H × 32H (`MUL BL`) | AX = 041AH |
+| [`mul_16bit.asm`](EXPLANATION.md#mul_16bitasm-lab-record-page-9) | 1329H × 3715H (`MUL BX`) | DX:AX = 0043:4A9DH |
+| [`div_8bit.asm`](EXPLANATION.md#div_8bitasm-lab-record-page-6) | 0015H ÷ 0007H (`DIV BX`) | AX = 0003H, DX = 0000H |
+| [`div_16bit.asm`](EXPLANATION.md#div_16bitasm-lab-record-page-10) | 5345H ÷ 2356H (`DIV BX`) | AX = 0002H, DX = 089DH |
 | [`block_transfer_8086.asm`](EXPLANATION.md#block_transfer_8086asm-lab-record-page-11) | Copy 5 bytes 2000H → 5000H (SI → DI) | 075A:5000 = 01 02 03 04 05 |
 | [`block_transfer_reverse_8086.asm`](EXPLANATION.md#block_transfer_reverse_8086asm-lab-record-page-12) | Copy 5 bytes backwards (2004H → 5000H) | 5000 = 05 04 03 02 01 (reversed) |
 | [`array_addition.asm`](EXPLANATION.md#array_additionasm-lab-record-page-13) | Sum of 5 bytes at 2000H | AX = 000FH, SI = 2005H |
@@ -25,9 +25,9 @@ Arithmetic on immediate values plus the data-transfer and multibyte programs, re
 | [`average_array.asm`](EXPLANATION.md#average_arrayasm-lab-record-page-14) | Second copy of the `avg.asm` listing | same as `avg.asm` |
 
 Notes:
-- **8-bit MUL** → product in `AX`; **16-bit MUL** → 32-bit product in `DX:AX`.
-- **8-bit DIV** → quotient in `AL`, remainder in `AH` (`AH` must be 0 before the divide).
-- **16-bit DIV** → quotient in `AX`, remainder in `DX` (`DX` is the high word of the dividend).
+- **MUL r8** → product in `AX`; **MUL r16** → 32-bit product in `DX:AX`.
+- **DIV r16** → quotient in `AX`, remainder in `DX` (`DX` is the high word of the dividend). Both `div_8bit.asm` and `div_16bit.asm` execute `DIV BX`, so their results land in `AX` / `DX`.
+- **DIV r8** (e.g. `DIV BL`) → quotient in `AL`, remainder in `AH` — `AH` must hold the high byte of the dividend (usually 0) before the divide, or the quotient is corrupted. `avg.asm` uses this form.
 - `avg.asm` and `average_array.asm` are the same record program (page 14) kept under both names: the five bytes at 2000H are summed and divided by `BL`, which is loaded with `05H` *before* the loop, so AX = 0003H. See [`EXPLANATION.md`](EXPLANATION.md#avgasm-lab-record-page-14).
 
 ## 8051 Assembly (Keil A51)
