@@ -70,6 +70,11 @@ Notes:
 - Oddities in the record (typos, crossed-out lines, literal `JMP R0`,
   `#16H` for 16 locations, `wave[12]` holding 11 values, etc.) are preserved
   in the program files and flagged there with `NOTE` comments.
-- Other files in this repository (e.g. the seven-segment, extra LED/switch
-  and ramp-wave programs, `factorial_8051.asm`) are not part of this record
-  and were left untouched.
+- The following files in this repository are not part of this record and
+  were left untouched: `factorial_8051.asm`, `blink_port_p1.c`,
+  `toggle_single_bit_p1.c`, `toggle_alternate_p3.c`, `switch_led.c`,
+  `switch_led_pair.c`, `port_switch_mirror.c`,
+  `switch_select_port_output.c`, `seven_segment_count.c`,
+  `seven_segment_even_count.c`, `led_blink_nibble.c`,
+  `keypad_7segment.c`, `dac_ramp_wave.c`. Each has its own section in
+  [`EXPLANATION.md`](EXPLANATION.md#other-programs-in-the-repository-not-part-of-this-record).
