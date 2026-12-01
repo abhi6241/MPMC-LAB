@@ -9,7 +9,7 @@ START:               ; entry point of program
     MOV SI, 2000H    ; loads 2000H to SI
     MOV DI, 5000H    ; loads 5000H to DI
     MOV CL, 05H      ; loads no. of bytes to transfer to CL
-LOOP1:
+LOOP1:               ; top of the copy loop
     MOV AL, [SI]     ; loads data at SI to AL
     MOV [DI], AL     ; loads AL to data of DI
     INC SI           ; SI increases by 1

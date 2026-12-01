@@ -6,26 +6,26 @@
  */
 #include <reg51.h>
 
-void T0M1_delay()
+void T0M1_delay()      /* generate one half period using Timer 0 mode 1 */
 {
-    TMOD = 0x01;
-    TL0 = 0x1A;
-    TH0 = 0xFF;
-    TR0 = 1;
-    while (TF0 == 0)
-        ;
-    TR0 = 0;
-    TF0 = 0;
+    TMOD = 0x01;       /* Timer 0, mode 1 (16-bit) */
+    TL0 = 0x1A;        /* low byte of FFEAH count */
+    TH0 = 0xFF;        /* high byte of FFEAH count */
+    TR0 = 1;           /* start Timer 0 */
+    while (TF0 == 0)   /* wait for Timer 0 overflow */
+        ;              /* empty body: busy-wait */
+    TR0 = 0;           /* stop Timer 0 */
+    TF0 = 0;           /* clear overflow flag for next half period */
 }
 
-void main()
+void main()            /* program entry point */
 {
-    while (1)
+    while (1)          /* repeat forever */
     {
-        P2 = 0xFF;
-        T0M1_delay();
-        P2 = 0x00;
-        T0M1_delay();
+        P2 = 0xFF;     /* square wave high */
+        T0M1_delay();  /* wait one half period */
+        P2 = 0x00;     /* square wave low */
+        T0M1_delay();  /* wait one half period */
     }
 }
 

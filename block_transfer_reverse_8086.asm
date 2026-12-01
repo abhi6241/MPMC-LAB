@@ -10,7 +10,7 @@ START:               ; entry point of program
     MOV SI, 2004H    ; loads 2004H to SI
     MOV DI, 5000H    ; loads 5000H to DI
     MOV CL, 05H      ; loads 05H to CL
-LOOP1:
+LOOP1:               ; top of the reversed copy loop
     MOV AL, [SI]     ; loads data at SI to AL
     MOV [DI], AL     ; loads AL to data of DI
     DEC SI           ; decrements SI

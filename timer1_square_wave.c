@@ -6,25 +6,25 @@
  */
 #include <reg51.h>
 
-void T1M2_delay()
+void T1M2_delay()      /* generate one half period using Timer 1 mode 2 */
 {
-    TMOD = 0x20;
-    TH1 = -184;
-    TR1 = 1;
-    while (TF1 == 0)
-        ;
-    TR1 = 0;
-    TF1 = 0;
+    TMOD = 0x20;       /* Timer 1, mode 2 (8-bit auto-reload) */
+    TH1 = -184;        /* auto-reload value for 2500 Hz */
+    TR1 = 1;           /* start Timer 1 */
+    while (TF1 == 0)   /* wait for Timer 1 overflow */
+        ;              /* empty body: busy-wait */
+    TR1 = 0;           /* stop Timer 1 */
+    TF1 = 0;           /* clear overflow flag for next half period */
 }
 
-void main()
+void main()            /* program entry point */
 {
-    while (1)
+    while (1)          /* repeat forever */
     {
-        P2 = 0xFF;
-        T1M2_delay();
-        P2 = 0x00;
-        T1M2_delay();
+        P2 = 0xFF;     /* square wave high */
+        T1M2_delay();  /* wait one half period */
+        P2 = 0x00;     /* square wave low */
+        T1M2_delay();  /* wait one half period */
     }
 }
 

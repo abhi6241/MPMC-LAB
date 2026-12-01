@@ -7,17 +7,17 @@
  */
 #include <reg51.h>
 
-void main(void)
+void main(void)                                      /* program entry point */
 {
-    unsigned char value;
+    unsigned char value;                             /* byte read from P0 */
     P0 = 0xFF; /* Release P0 pins for input */
 
-    while (1)
+    while (1)                                        /* repeat forever */
     {
         value = P0; /* Read the input byte */
-        if (value & 0x80)
+        if (value & 0x80)                            /* top bit selects the destination port */
             P1 = value; /* P0.7 high: copy to P1 */
-        else
+        else                                         /* top bit clear: use P2 instead */
             P2 = value; /* P0.7 low: copy to P2 */
     }
 }

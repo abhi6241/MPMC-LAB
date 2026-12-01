@@ -10,7 +10,7 @@
     ANL A, #0FH      ; mask lower nibble
     ORL A, #30H      ; convert to ASCII
     MOV R6, A        ; lower ASCII digit
-    MOV A, R2
+    MOV A, R2        ; reload the packed BCD 29H for masking
     ANL A, #0F0H     ; mask upper nibble
     SWAP A           ; bring it to the lower nibble
     ORL A, #30H      ; convert to ASCII

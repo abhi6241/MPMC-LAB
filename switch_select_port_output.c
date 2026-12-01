@@ -4,16 +4,16 @@
  */
 #include <reg51.h>
 
-sbit mybit = P1^5;
+sbit mybit = P1^5;                              /* switch input on P1.5 */
 
-void main(void)
+void main(void)                                 /* program entry point */
 {
     P1 = 0xFF; /* Release P1 pins for input */
-    while (1)
+    while (1)                                   /* repeat forever */
     {
-        if (mybit == 1)
+        if (mybit == 1)                         /* switch high: select P0 */
             P0 = 0x55; /* Switch high */
-        else
+        else                                    /* switch low: select P2 */
             P2 = 0xAA; /* Switch low */
     }
 }

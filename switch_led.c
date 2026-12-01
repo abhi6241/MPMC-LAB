@@ -9,7 +9,7 @@
 sbit led = P2^5;     /* led = bit 5 of port P2 (the LED pin)     */
 sbit sw  = P1^5;     /* sw  = bit 5 of port P1 (the switch pin)  */
 
-void main()
+void main()                                                   /* program entry point */
 {
     while (1)                    /* loop forever                  */
     {

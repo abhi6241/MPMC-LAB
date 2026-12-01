@@ -5,12 +5,12 @@
 #include <reg51.h>
 #define DAC P1
 
-void main(void)
+void main(void)                                              /* program entry point */
 {
-    unsigned int i;
-    while (1)
+    unsigned int i;                                          /* DAC output code counter */
+    while (1)                                                /* repeat forever */
     {
-        for (i = 0; i < 255; i++)
+        for (i = 0; i < 255; i++)                            /* count up through codes 0..254 */
             DAC = (unsigned char)i; /* Increase DAC code */
     }
 }

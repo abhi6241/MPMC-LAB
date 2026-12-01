@@ -11,7 +11,7 @@ START:               ; entry point of program
     MOV SI, 2000H    ; loads 2000H to SI
     MOV CL, 05H      ; loads 05H to CL
     MOV BL, 05H      ; loads 05H to BL
-AVG:
+AVG:                 ; top of the addition loop
     ADD AL, [SI]     ; adds data at SI with AL and stores in AL
     INC SI           ; increments SI by 1
     DEC CL           ; decrements CL by 1

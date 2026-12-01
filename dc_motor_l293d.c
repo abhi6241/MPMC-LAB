@@ -7,21 +7,21 @@
  */
 #include <reg51.h>
 
-sbit IN1 = P2^0;
+sbit IN1 = P2^0;                                              /* L293D input IN1 on P2.0 */
 sbit IN2 = P2^1; /* NOTE: record's second line reads "sbit IN1=P2^1";
                     main() uses IN2, so it is written as IN2 here */
 
-void delay(unsigned int t)
+void delay(unsigned int t)                                    /* delay of t milliseconds */
 {
-    unsigned int i, j;
-    for (i = 0; i < t; i++)
-        for (j = 0; j < 1275; j++)
-            ;
+    unsigned int i, j;                                        /* delay loop counters */
+    for (i = 0; i < t; i++)                                   /* outer loop: t iterations */
+        for (j = 0; j < 1275; j++)                            /* inner loop: ~1 ms at 12 MHz */
+            ;                                                 /* empty body: busy-wait */
 }
 
-void main()
+void main()                                                   /* program entry point */
 {
-    while (1)
+    while (1)                                                 /* repeat forever */
     {
         IN1 = 1; IN2 = 0; delay(500); /* clkwise */
         IN1 = 0; IN2 = 0; delay(200); /* stop */

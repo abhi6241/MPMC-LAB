@@ -11,27 +11,27 @@
  */
 #include <reg51.h>
 
-void delay(unsigned int t)
+void delay(unsigned int t)          /* delay of t milliseconds */
 {
-    unsigned int i, j;
-    for (i = 0; i < t; i++)
-        for (j = 0; j < 1275; j++)
-            ;
+    unsigned int i, j;              /* delay loop counters */
+    for (i = 0; i < t; i++)         /* outer loop: t iterations */
+        for (j = 0; j < 1275; j++)  /* inner loop: ~1 ms at 12 MHz */
+            ;                       /* empty body: busy-wait */
 }
 
 /* Half drive mode */
-void main()
+void main()                         /* program entry point */
 {
-    while (1)
+    while (1)                       /* repeat forever */
     {
-        P2 = 0x08; delay(200);
-        P2 = 0x0C; delay(200);
-        P2 = 0x04; delay(200);
-        P2 = 0x06; delay(200);
-        P2 = 0x02; delay(200);
-        P2 = 0x03; delay(200);
-        P2 = 0x01; delay(200);
-        P2 = 0x09; delay(200);
+        P2 = 0x08; delay(200);      /* step 1: coil A */
+        P2 = 0x0C; delay(200);      /* step 2: coils A+B */
+        P2 = 0x04; delay(200);      /* step 3: coil B */
+        P2 = 0x06; delay(200);      /* step 4: coils B+C */
+        P2 = 0x02; delay(200);      /* step 5: coil C */
+        P2 = 0x03; delay(200);      /* step 6: coils C+D */
+        P2 = 0x01; delay(200);      /* step 7: coil D */
+        P2 = 0x09; delay(200);      /* step 8: coils D+A */
     }
 }
 

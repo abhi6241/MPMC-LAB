@@ -6,26 +6,26 @@
  */
 #include <reg51.h>
 
-void ser_Tx(unsigned char c)
+void ser_Tx(unsigned char c)  /* transmit one character over UART */
 {
-    SBUF = c;
-    while (TI == 0)
-        ;
-    TI = 0;
+    SBUF = c;                 /* write character to the serial buffer */
+    while (TI == 0)           /* wait for transmission to finish */
+        ;                     /* empty body: busy-wait */
+    TI = 0;                   /* clear TI for the next character */
 }
 
-void main()
+void main()                   /* program entry point */
 {
-    TMOD = 0x20;
-    TH1 = 0xFD;
-    SCON = 0x50;
-    TR1 = 1;
-    while (1)
+    TMOD = 0x20;              /* Timer 1, mode 2 for the baud clock */
+    TH1 = 0xFD;               /* reload value for 9600 baud */
+    SCON = 0x50;              /* 8-bit UART, receive enabled */
+    TR1 = 1;                  /* start the baud-rate timer */
+    while (1)                 /* repeat forever */
     {
-        ser_Tx('Y');
-        ser_Tx('E');
-        ser_Tx('S');
-        ser_Tx(' ');
+        ser_Tx('Y');          /* send 'Y' */
+        ser_Tx('E');          /* send 'E' */
+        ser_Tx('S');          /* send 'S' */
+        ser_Tx(' ');          /* send a separating space */
     }
 }
 

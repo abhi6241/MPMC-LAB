@@ -6,11 +6,11 @@
     MOV A, 40H       ; load the byte
     MOV R1, #08H     ; examine eight bits
     MOV R2, #00H     ; clear count
-L2:
+L2:                  ; examine the next bit
     RLC A            ; rotate next bit into carry
     JNC L1           ; skip if bit was zero
     INC R2           ; count set bit
-L1:
+L1:                  ; resume loop after the bit test
     DJNZ R1, L2      ; repeat eight times
 
 ; Input : [40H] = 96H

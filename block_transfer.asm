@@ -7,7 +7,7 @@
     MOV R1, #50H     ; R1 = destination pointer
     MOV R2, #0AH     ; R2 = 10 bytes to copy
 
-L1:
+L1:                  ; top of the copy loop
     MOV A, @R0       ; read byte from source
     MOV @R1, A       ; write byte to destination
     INC R0           ; next source byte

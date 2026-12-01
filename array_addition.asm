@@ -10,7 +10,7 @@ START:               ; entry point of program
     MOV AX, 0000H    ; loads 0000H to AX
     MOV SI, 2000H    ; loads 2000H to SI
     MOV CL, 05H      ; loads 05H to CL
-LOOP1:
+LOOP1:               ; top of the addition loop
     ADD AL, [SI]     ; adds data at SI into AL
     INC SI           ; increment of SI by 1
     DEC CL           ; decrement of CL by 1

@@ -5,17 +5,17 @@
  */
 #include <reg51.h>
 
-void main()
+void main()                         /* program entry point */
 {
-    unsigned int x;
-    for (;;)
+    unsigned int x;                 /* delay loop counter */
+    for (;;)                        /* toggle forever */
     {
-        P1 = 0x55;
-        for (x = 0; x < 4000; x++)
-            ;
-        P1 = 0xAA;
-        for (x = 0; x < 4000; x++)
-            ;
+        P1 = 0x55;                  /* first alternating pattern */
+        for (x = 0; x < 4000; x++)  /* delay between toggles */
+            ;                       /* empty body: busy-wait */
+        P1 = 0xAA;                  /* complementary pattern */
+        for (x = 0; x < 4000; x++)  /* delay between toggles */
+            ;                       /* empty body: busy-wait */
     }
 }
 

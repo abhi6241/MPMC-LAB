@@ -5,11 +5,11 @@
  */
 #include <reg51.h>
 
-void main()
+void main()                                                   /* program entry point */
 {
-    unsigned char c;
+    unsigned char c;                                          /* value sent to port 1 */
     for (c = 0; c <= 255; c++) /* NOTE: always true for unsigned char */
-        P1 = c;
+        P1 = c;                                               /* output the current value on P1 */
 }
 
 /* Output: The values of 00 to FF sent to port 1. */

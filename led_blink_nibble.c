@@ -8,17 +8,17 @@
 #include <reg51.h>   /* SFR definitions for the 8051 (P2, etc.)  */
 
 /* Software delay of about t milliseconds */
-void delay(unsigned int t)
+void delay(unsigned int t)                                    /* delay of t milliseconds */
 {
-    unsigned int i, j;
+    unsigned int i, j;                                        /* delay loop counters */
     for (i = 0; i < t; i++)      /* outer loop: t iterations      */
     {
-        for (j = 0; j < 1275; j++)
+        for (j = 0; j < 1275; j++)                            /* inner loop: ~1 ms busy wait */
             ;                    /* inner loop: ~1 ms busy wait   */
     }
 }
 
-void main()
+void main()                                                   /* program entry point */
 {
     while (1)                    /* loop forever                  */
     {

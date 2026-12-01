@@ -5,26 +5,26 @@
  */
 #include <reg51.h>
 
-sbit led = P2^5;
+sbit led = P2^5;                    /* LED on P2.5 (active low) */
 
-void delay(unsigned int t)
+void delay(unsigned int t)          /* delay of t milliseconds */
 {
-    unsigned int i, j;
-    for (i = 0; i < t; i++)
+    unsigned int i, j;              /* delay loop counters */
+    for (i = 0; i < t; i++)         /* outer loop: t iterations */
     {
-        for (j = 0; j < 1275; j++)
-            ;
+        for (j = 0; j < 1275; j++)  /* inner loop: ~1 ms at 12 MHz */
+            ;                       /* empty body: busy-wait */
     }
 }
 
-void main()
+void main()                         /* program entry point */
 {
-    while (1)
+    while (1)                       /* repeat forever */
     {
-        led = 0;
-        delay(500);
-        led = 1;
-        delay(500);
+        led = 0;                    /* LED on */
+        delay(500);                 /* hold for ~500 ms */
+        led = 1;                    /* LED off */
+        delay(500);                 /* hold for ~500 ms */
     }
 }
 

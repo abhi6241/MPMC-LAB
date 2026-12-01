@@ -6,7 +6,7 @@
     MOV R1, #60H     ; R1 points to first location
     MOV R7, #16H     ; NOTE: record writes #16H for 16 locations
                      ; (hex 10H); transcribed as printed
-AGAIN:
+AGAIN:               ; top of the clear loop
     MOV @R1, A       ; write 00H to location in R1
     INC R1           ; next location
     DJNZ R7, AGAIN   ; repeat for all locations

@@ -4,21 +4,21 @@
  */
 #include <reg51.h>
 
-void delay(void)
+void delay(void)                                          /* fixed software delay */
 {
-    unsigned int i;
-    for (i = 0; i < 50000; i++)
+    unsigned int i;                                       /* delay loop counter */
+    for (i = 0; i < 50000; i++)                           /* long software delay */
         ; /* Software delay */
 }
 
-void main(void)
+void main(void)                                           /* program entry point */
 {
-    while (1)
+    while (1)                                             /* repeat forever */
     {
         P3 = 0x55; /* Alternate bit pattern 01010101B */
-        delay();
+        delay();                                          /* hold the first pattern */
         P3 = 0xAA; /* Complementary pattern 10101010B */
-        delay();
+        delay();                                          /* hold the second pattern */
     }
 }
 

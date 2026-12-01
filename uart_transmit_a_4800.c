@@ -6,18 +6,18 @@
  */
 #include <reg51.h>
 
-void main()
+void main()              /* initialise UART and send A repeatedly */
 {
-    TMOD = 0x20;
-    TH1 = 0xFA;
-    SCON = 0x50;
-    TR1 = 1;
-    while (1)
+    TMOD = 0x20;         /* Timer 1, mode 2 for the baud clock */
+    TH1 = 0xFA;          /* reload value for 4800 baud */
+    SCON = 0x50;         /* 8-bit UART, receive enabled */
+    TR1 = 1;             /* start the baud-rate timer */
+    while (1)            /* repeat forever */
     {
-        SBUF = 'A';
-        while (TI == 0)
-            ;
-        TI = 0;
+        SBUF = 'A';      /* write A into the serial buffer */
+        while (TI == 0)  /* wait for transmission to finish */
+            ;            /* empty body: busy-wait */
+        TI = 0;          /* clear TI for the next character */
     }
 }
 

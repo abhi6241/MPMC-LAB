@@ -5,16 +5,16 @@
  */
 #include <reg51.h>
 
-void main()
+void main()           /* program entry point */
 {
-    unsigned char x;
-    while (1)
+    unsigned char x;  /* byte read from P1 */
+    while (1)         /* repeat forever */
     {
-        x = P1;
-        if (x < 100)
-            P2 = x;
-        else
-            P3 = x;
+        x = P1;       /* read input port */
+        if (x < 100)  /* value below 100: route to P2 */
+            P2 = x;   /* send value to P2 */
+        else          /* value 100 or more: route to P3 */
+            P3 = x;   /* send value to P3 */
     }
 }
 

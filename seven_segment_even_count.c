@@ -10,12 +10,12 @@
 #include <reg51.h>   /* SFR definitions for the 8051 (P2, etc.)  */
 
 /* Software delay of about t milliseconds */
-void delay(unsigned int t)
+void delay(unsigned int t)          /* ~t ms software busy-wait delay */
 {
-    unsigned int i, j;
+    unsigned int i, j;               /* loop counters for the two nested loops */
     for (i = 0; i < t; i++)      /* outer loop: t iterations      */
     {
-        for (j = 0; j < 1275; j++)
+        for (j = 0; j < 1275; j++)  /* ~1 ms busy-wait: 1275 inner iterations at 12 MHz */
             ;                    /* inner loop: ~1 ms busy wait   */
     }
 }
@@ -24,11 +24,11 @@ void delay(unsigned int t)
  * (common cathode, active high): bit 0-6 = segments a-g. */
 unsigned char a[5] = {0x3F, 0x5B, 0x66, 0x7D, 0x7F}; /* 0,2,4,6,8 */
 
-void main()
+void main()                          /* entry point: cycle the 5 even digits forever */
 {
     while (1)                    /* count forever                 */
     {
-        unsigned char k;
+        unsigned char k;           /* index into the even-digit lookup table */
         for (k = 0; k < 5; k++)  /* step through the 5 even digits */
         {
             P2 = a[k];           /* put digit pattern on P2       */
